@@ -5,6 +5,7 @@ let concat = require('gulp-concat');
 const files = [
     './src/lib/Chart.min.js',
     './src/utils.js',
+    './src/eventlog.js',
     './src/CanopyEnhancer.js'
 ];
 

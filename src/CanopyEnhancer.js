@@ -2288,7 +2288,7 @@ CanopyEnhancer.prototype.EventLog = function() {
     if ( (this.currentCatIndex === 0 && this.currentPageIndex === 5  && (this.currentRadioModulation === 'MIMO_OFDM' || this.currentRadioModulation === 'FSK')) ||
         (this.currentCatIndex === 0 && this.currentPageIndex === 4  && this.currentRadioModulation === 'SISO_OFDM')) {
         let ContentBlock = document.getElementById('SysLoga');
-        let ContentBlockHTML = ContentBlock.innerHTML;
+        let ContentBlockHTML = normalizeEventLogBreaks(ContentBlock.innerHTML);
 
         let checkSysStartup = ContentBlockHTML.match(/\*System Startup\*/igm);
 
@@ -2315,8 +2315,6 @@ CanopyEnhancer.prototype.EventLog = function() {
                     if (rows[k] !== "" && rows[k] !== " ") {
                         tr = document.createElement('tr');
                         td = document.createElement('td');
-
-                        rows[k] = rows[k].replace('&lt;br /&gt;', "<br />");
 
                         this.eventLogErrorStrings.forEach(function(value, key){
                             rows[k] = highlightErrorsInText(value, rows[k]);
@@ -2360,8 +2358,6 @@ CanopyEnhancer.prototype.EventLog = function() {
                     if (rows[k] !== "" && rows[k] !== " ") {
                         tr = document.createElement('tr');
                         td = document.createElement('td');
-
-                        rows[k] = rows[k].replace('&lt;br /&gt;', "<br />");
 
                         this.eventLogErrorStrings.forEach(function(value, key){
                             rows[k] = highlightErrorsInText(value, rows[k]);
